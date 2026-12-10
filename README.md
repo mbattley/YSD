@@ -18,8 +18,6 @@ The most up to date and easiest way to use the code is using the **'ffi_lowess_d
 
 \- Set it running!
 
-\- Any issues, feel free to reach out to me at **m.battley@qmul.ac.uk**
-
 This new version of the YSD code includes improved cleaning of scattered light and times of spacecraft systematics, and defaults to searching the lowest cadence data for all available sectors of TESS data, so is preferred to the original version.
 
 ## Archival versions
