@@ -21,13 +21,15 @@ import numpy as np
 import pandas as pd
 from astropy.table import Table
 from astropy.coordinates import SkyCoord
-from lightkurve import search_lightcurvefile
+from lightkurve import search_lightcurve, search_lightcurvefile
 from numpy import loadtxt
 from astroquery.mast import Tesscut
 from astroquery.mast import Catalogs
 from astropy.io import ascii, fits
+from utility_belt import binned, bin_err
 
-def two_min_lc_download(target_ID, sector, from_file = True):
+
+def two_min_lc_download(target_ID, sector, from_file = True, return_bkg = False):
     """
     Downloads and returns SAP and PDCSAP 2-min lightcurves from MAST
     """
@@ -49,23 +51,29 @@ def two_min_lc_download(target_ID, sector, from_file = True):
                 sector = sector_num
     else:
         tic = 'TIC ' + str(target_ID)
-#        tic = target_ID
+        #tic = target_ID
     print(tic)
-    lcf = search_lightcurvefile(tic, sector=sector).download()
+    if sector == '':
+        lcf = search_lightcurve(tic, cadence=120, author = 'SPOC').download()
+    else:
+        lcf = search_lightcurve(tic, sector=sector, cadence=120, author = 'SPOC').download()
 #    lcf = search_lightcurvefile(tic).download()
 #    sector = 
     
     # Seperate lightcurves
     sap_lc = lcf.SAP_FLUX
     pdcsap_lc = lcf.PDCSAP_FLUX
-    
-    return sap_lc, pdcsap_lc
+    if return_bkg == True:
+        sap_bkg = lcf.sap_bkg
+        return sap_lc, pdcsap_lc, sap_bkg
+    else:
+        return sap_lc, pdcsap_lc
 
 def k2_lc_download(target_ID, campaign, from_file = True):
     """
     Downloads and returns SAP and PDCSAP 2-min lightcurves from K2
     """
-    lcf = search_lightcurvefile(target_ID, campaign).download
+    lcf = search_lightcurve(target_ID, campaign).download
     sap_lc = lcf.SAP_FLUX
     pdcsap_lc = lcf.PDCSAP_FLUX
     
@@ -325,8 +333,13 @@ def ngts_ys_lcs(filename):
     lc_bkg = lightkurve.LightCurve(time,sky_bkg,flux_err)
     return lc_raw, lc_detr, lc_bkg
 
+def get_plato_lc(filename):
+    lc = pd.read_feather(filename)
+    lc.time = lc.time/(60*60*24) # Convert time from seconds to days
+    plato_lc = lightkurve.LightCurve(time=lc.time,flux=lc.flux,flux_err=lc.flux_err)
+    return plato_lc
 
-def get_lc_from_fits(filename, source='QLP', clean=True, plot_lc = False, target_ID=None, fluxvmag = 'flux'):
+def get_lc_from_fits(filename, source='QLP', clean=True, plot_lc = False, target_ID=None, fluxvmag = 'flux',plot_binned = False):
     """
     Obtains lc from fits file if not one of the standard TESS pipelines
     n.b. Currently set up to handle QLP and CDIPS files, though easily extended
@@ -337,6 +350,7 @@ def get_lc_from_fits(filename, source='QLP', clean=True, plot_lc = False, target
 #    print(hdul[1].header)
     
     if source == 'QLP':
+        sector = np.int64(filename.split('_')[5][1:5])
         if target_ID == None:
             tic = filename[28:40]
         else:
@@ -344,24 +358,40 @@ def get_lc_from_fits(filename, source='QLP', clean=True, plot_lc = False, target
         
         time = data['TIME']
         sap_flux = data['SAP_FLUX']
-        kspsap_flux = data['KSPSAP_FLUX']
-        kspsap_err = data['KSPSAP_FLUX_ERR']
+        try:
+            kspsap_flux = data['KSPSAP_FLUX']
+            kspsap_err = data['KSPSAP_FLUX_ERR']
+        except:
+            kspsap_flux = data['DET_FLUX']
+            kspsap_err = data['DET_FLUX_ERR']
         quality = data['QUALITY']
+        sap_bkg = data['SAP_BKG']
         sap_bkg_err = data['SAP_BKG_ERR']
         nancut = np.isnan(sap_flux) | np.isnan(sap_bkg_err)
         bkg_err_median = np.median(sap_bkg_err[~nancut])
         print('Median background err = {}'.format(bkg_err_median))
 #        quality = quality.astype(bool)
         quality = np.array([item>4095 for item in quality])
-#        for i, item in enumerate(quality):
-#            if sap_bkg_err[i] > 2*bkg_err_median:
-#                quality[i] = True
+        # for i, item in enumerate(quality):
+        #     if sap_bkg_err[i] > 3*bkg_err_median:
+        #         quality[i] = True
         
         if clean == True:
             clean_time = time[~quality]
             clean_flux = sap_flux[~quality]
             clean_kspsap_flux = kspsap_flux[~quality]
             clean_kspsap_err = kspsap_err[~quality]
+            sap_bkg = sap_bkg[~quality]
+            
+            
+            # plt.figure()
+            # plt.scatter(clean_time, sap_bkg_err[~quality],s=1,c='k')
+            # plt.scatter(time[quality],sap_bkg_err[quality],s=1,c='r')
+            # plt.title('BKG ERR for TIC {}'.format(tic))
+            # plt.xlabel('Time - 2457000 [BTJD days]')
+            # plt.ylabel('Background Error')
+            # plt.show()
+            
             quality = quality[~quality]
             
         else:
@@ -374,10 +404,24 @@ def get_lc_from_fits(filename, source='QLP', clean=True, plot_lc = False, target
         if plot_lc == True:
             plt.figure(figsize=(10,4))
             plt.scatter(clean_time, clean_flux,s=1,c='k')
+            plt.title('QLP lc for TIC {} - Sector {}'.format(tic,sector))
+            plt.xlabel('Time - 2457000 [BTJD days]')
+            plt.ylabel('Normalized Flux')
+            plt.show()
+        
+        if plot_binned == True:
+            binned_time, binned_flux = binned(clean_time,clean_flux,binsize=6)
+            binned_time, binned_err = bin_err(clean_time,clean_kspsap_err,binsize=6)
+            plt.figure(figsize=(10,4))
+            plt.scatter(clean_time, clean_flux,s=1,c='gray')
+            plt.errorbar(binned_time, binned_flux,yerr=binned_err,c='k',fmt='.')
             plt.title('QLP lc for TIC {}'.format(tic))
             plt.xlabel('Time - 2457000 [BTJD days]')
             plt.ylabel('Normalized Flux')
             plt.show()
+            
+            
+
         
 #        plt.figure()
 #        plt.scatter(clean_time, clean_kspsap_flux,s=1,c='k')
@@ -385,9 +429,9 @@ def get_lc_from_fits(filename, source='QLP', clean=True, plot_lc = False, target
 #        plt.show()
         
         hdul.close()
-        
+
         lc = lightkurve.LightCurve(time = clean_time, flux = clean_flux, flux_err = clean_kspsap_err, targetid = tic)
-        return lc
+        return lc, sap_bkg
     elif source == 'CDIPS':
 #        print('Using CDIPS')
         tic = hdul[0].header['TICID']
@@ -454,19 +498,24 @@ def get_lc_from_fits(filename, source='QLP', clean=True, plot_lc = False, target
         lc = lightkurve.LightCurve(time = time, flux = flux, flux_err = flux)
         hdul.close()
         return lc
-    elif source == 'SPOC-FFI':
+    elif source == 'SPOC':
         time = data['TIME']
         sap_flux = data['SAP_FLUX']
+        sap_err = data['SAP_FLUX_ERR']
         pdcsap_flux = data['PDCSAP_FLUX']
         pdcsap_err = data['PDCSAP_FLUX_ERR']
         
         nancut = np.isnan(pdcsap_flux) | np.isnan(time)
         sap_flux = sap_flux[~nancut]
+        sap_err = sap_err[~nancut]
         time = time[~nancut]
         pdcsap_err = pdcsap_err[~nancut]
         pdcsap_flux = pdcsap_flux[~nancut]
         
         normalized_flux = pdcsap_flux/np.median(pdcsap_flux)
+        normalized_flux_err = pdcsap_err/np.median(pdcsap_flux)
+        normalized_flux_SAP = sap_flux/np.median(sap_flux)
+        normalized_flux_err_SAP = sap_err/np.median(sap_flux)
         
         
         if plot_lc == True:
@@ -479,9 +528,11 @@ def get_lc_from_fits(filename, source='QLP', clean=True, plot_lc = False, target
             plt.show()
 #            plt.close(lc_fig)
         
-        lc = lightkurve.LightCurve(time = time, flux = normalized_flux, flux_err = pdcsap_err)
+        lc_pdcsap = lightkurve.LightCurve(time = time, flux = normalized_flux, flux_err = normalized_flux_err)
+        lc_sap = lightkurve.LightCurve(time = time, flux = normalized_flux_SAP, flux_err = normalized_flux_err_SAP)
+        
         hdul.close()
-        return lc
+        return lc_pdcsap, lc_sap
     elif source == 'k2VarCat':
         time = data['TIME']
         sap_flux = data['APTFLUX']

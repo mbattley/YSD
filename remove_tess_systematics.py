@@ -97,9 +97,31 @@ def view_quaternions(sector = 1, camera = 1, quaternion = 1):
                      'tess2019207131829_sector13-quat.fits','tess2019227202023_sector14-quat.fits','tess2019255102657_sector15-quat.fits',
                      'tess2019280102352_sector16-quat.fits','tess2019307010433_sector17-quat.fits','tess2019331203517_sector18-quat.fits',
                      'tess2019357232015_sector19-quat.fits','tess2020021235438_sector20-quat.fits','tess2020052075303_sector21-quat.fits',
-                     'tess2020081142848_sector22-quat.fits','tess2020107160812_sector23-quat.fits']
+                     'tess2020081142848_sector22-quat.fits','tess2020107160812_sector23-quat.fits','tess2020153133807_sector24-quat.fits',
+                     'tess2020161111146_sector25-quat.fits','tess2020188185629_sector26-quat.fits','tess2020214042433_sector27-quat.fits',
+                     'tess2020240053852_sector28-quat.fits','tess2020268170816_sector29-quat.fits','tess2020294230029_sector30-quat.fits',
+                     'tess2020338160242_sector31-quat.fits','tess2020352110200_sector32-quat.fits','tess2021014145210_sector33-quat.fits',
+                     'tess2021040140219_sector34-quat.fits','tess2021066010300_sector35-quat.fits','tess2021092080401_sector36-quat.fits',
+                     'tess2021118110850_sector37-quat.fits','tess2021146082523_sector38-quat.fits','tess2021176110401_sector39-quat.fits',
+                     'tess2021204202031_sector40-quat.fits','tess2021232082312_sector41-quat.fits','tess2021261091401_sector42-quat.fits',
+                     'tess2021286091800_sector43-quat.fits','tess2021310111027_sector44-quat.fits','tess2021336164523_sector45-quat.fits',
+                     'tess2022005115121_sector46-quat.fits','tess2022027152734_sector47-quat.fits','tess2022058162939_sector48-quat.fits',
+                     'tess2022085080329_sector49-quat.fits','tess2022112092330_sector50-quat.fits','tess2022138094236_sector51-quat.fits',
+                     'tess2022164201134_sector52-quat.fits','tess2022189195540_sector53-quat.fits','tess2022217100657_sector54-quat.fits',
+                     'tess2022245125853_sector55-quat.fits','tess2022274091256_sector56-quat.fits','tess2022303112808_sector57-quat.fits',
+                     'tess2022330155104_sector58-quat.fits','tess2022357114925_sector59-quat.fits','tess2023018124244_sector60-quat.fits',
+                     'tess2023044172136_sector61-quat.fits','tess2023070062000_sector62-quat.fits','tess2023096145535_sector63-quat.fits',
+                     'tess2023124100428_sector64-quat.fits','tess2023153105652_sector65-quat.fits','tess2023182090116_sector66-quat.fits',
+                     'tess2023210093816_sector67-quat.fits','tess2023238112743_sector68-quat.fits','tess2023264101229_sector69-quat.fits',
+                     'tess2023289200818_sector70-quat.fits','tess2023315155715_sector71-quat.fits','tess2023341102004_sector72-quat.fits',
+                     'tess2024003184400_sector73-quat.fits','tess2024030110248_sector74-quat.fits','tess2024058114048_sector75-quat.fits',
+                     'tess2024086003820_sector76-quat.fits','tess2024114084901_sector77-quat.fits','tess2024143023123_sector78-quat.fits',
+                     'tess2024170103148_sector79-quat.fits','tess2024196213944_sector80-quat.fits','tess2024223222857_sector81-quat.fits',
+                     'tess2024262150242_sector82-quat.fits','tess2024274215655_sector83-quat.fits','tess2024300203036_sector84-quat.fits',
+                     'tess2024326120937_sector85-quat.fits','tess2024353075135_sector86-quat.fits','tess2025014101257_sector87-quat.fits',
+                     'tess2025042093303_sector88-quat.fits']
     
-    input_filename = filename_list[sector]
+    input_filename = '/Users/matthewbattley/Documents/QLP/Quaternion_data/' + filename_list[sector]
     
     with fits.open(input_filename) as hdul:
         #hdul.info()
@@ -111,12 +133,12 @@ def view_quaternions(sector = 1, camera = 1, quaternion = 1):
         c1_Q3 = cam1_data.field('C1_Q3')
 #        cx_Qx = cam1_data.field('C{}_Q{}'.format(camera,quaternion))
     
-    # Plot each individually
-#    plot_quaternions(time, c1_Q1, sector, camera = 1, q = 1)
-#    plot_quaternions(time, c1_Q2, sector, camera = 1, q = 2)
-#    plot_quaternions(time, c1_Q3, sector, camera = 1, q = 3)
-#    plot_quaternions_2min(time, cx_Qx, sector, camera, quaternion)
-#    plot_quaternions_30min(time, cx_Qx, sector, camera, quaternion)
+    #Plot each individually
+    # plot_quaternions(time, c1_Q1, sector, camera = 1, q = 1)
+    # plot_quaternions(time, c1_Q2, sector, camera = 1, q = 2)
+    # plot_quaternions(time, c1_Q3, sector, camera = 1, q = 3)
+    #plot_quaternions_2min(time, cx_Qx, sector, camera, quaternion)
+    #plot_quaternions_30min(time, cx_Qx, sector, camera, quaternion)
 
     
     # Generate mask based on those above 3sd
@@ -130,17 +152,22 @@ def view_quaternions(sector = 1, camera = 1, quaternion = 1):
     
     q_mask_overall = (q_mask1 == 1) & (q_mask2 == 1) & (q_mask3 == 1) 
     
-    new_time = time[q_mask_overall]
-    new_q = c1_Q1[q_mask_overall]
+    # new_time = time[q_mask_overall]
+    # new_q = c1_Q1[q_mask_overall]
     
-#    plt.figure()
-#    plt.scatter(new_time, new_q, s=1, c='k')
+    # plt.figure()
+    # plt.scatter(new_time, new_q, s=1, c='k')
     
     bad_times = time[~q_mask_overall]
     rounded_bad_times = np.round(bad_times, decimals = 2)
     unique_bad_times = np.unique(rounded_bad_times)
-    with open('s{}_bad_times.pkl'.format(sector), 'wb') as f:
-        pickle.dump(unique_bad_times, f, pickle.HIGHEST_PROTOCOL)
+    # with open('s{}_bad_times.pkl'.format(sector), 'wb') as f:
+    #     pickle.dump(unique_bad_times, f, protocol=4)
+    np.savetxt('./bad_times_txt/s{}_bad_times.txt'.format(sector),unique_bad_times,fmt='%.2f')
+
+# view_quaternions(sector=24)
+# view_quaternions(sector=25)
+# view_quaternions(sector=26)
     
     
     ###########################################################################
@@ -200,16 +227,17 @@ def view_quaternions(sector = 1, camera = 1, quaternion = 1):
     
     return unique_bad_times
 
-def clean_tess_lc(time, flux, flux_err, target_ID, sector, save_path):
+def clean_tess_lc(time, flux, flux_err, target_ID, sector, save_path, do_bkg=False, bkg=np.nan):
     # Momentum Dump times:
-    s1_mom_dumps = [1327.84, 1330.34, 1332.84, 1335.34, 1337.84, 1342.18, 1344.68, 1347.18, 1349.68, 1352.18]
-    s2_mom_dumps = [1356.63, 1359.13, 1361.63, 1364.13, 1366.63, 1371.12, 1373.62, 1376.12, 1378.62, 1381.12]
-    s3_mom_dumps = [1387.75, 1390.25, 1392.75, 1395.25, 1395.58, 1396.47, 1396.57, 1398.71, 1400.71, 1402.71, 1404.71, 1406.25, 1409.56, 1410.71]
-    s4_mom_dumps = [1413.26, 1413.94, 1416.94, 1422.94, 1427.58, 1430.58, 1433.58, 1436.58]
-    s5_mom_dumps = [1441.02, 1444.02, 1447.02, 1450.02, 1454.59, 1457.59, 1460.59, 1463.59]
+    # s1_mom_dumps = [1327.84, 1330.34, 1332.84, 1335.34, 1337.84, 1342.18, 1344.68, 1347.18, 1349.68, 1352.18]
+    # s2_mom_dumps = [1356.63, 1359.13, 1361.63, 1364.13, 1366.63, 1371.12, 1373.62, 1376.12, 1378.62, 1381.12]
+    # s3_mom_dumps = [1387.75, 1390.25, 1392.75, 1395.25, 1395.58, 1396.47, 1396.57, 1398.71, 1400.71, 1402.71, 1404.71, 1406.25, 1409.56, 1410.71]
+    # s4_mom_dumps = [1413.26, 1413.94, 1416.94, 1422.94, 1427.58, 1430.58, 1433.58, 1436.58]
+    # s5_mom_dumps = [1441.02, 1444.02, 1447.02, 1450.02, 1454.59, 1457.59, 1460.59, 1463.59]
     
     # Loads bad scattering epochs based on Quaternions 
 #    unique_bad_times = view_quaternions(sector, camera = 1, quaternion = 1)
+    print('Made it into clean_tess_lc')
     with open('s1_bad_times.pkl', 'rb') as f:
         s1_bad_times = pickle.load(f)
     with open('s2_bad_times.pkl', 'rb') as f:
@@ -256,13 +284,21 @@ def clean_tess_lc(time, flux, flux_err, target_ID, sector, save_path):
         s22_bad_times = pickle.load(f)
     with open('s23_bad_times.pkl', 'rb') as f:
         s23_bad_times = pickle.load(f)
+    with open('s24_bad_times.pkl', 'rb') as f:
+        s24_bad_times = pickle.load(f)
+    with open('s25_bad_times.pkl', 'rb') as f:
+        s25_bad_times = pickle.load(f)
+    with open('s26_bad_times.pkl', 'rb') as f:
+        s26_bad_times = pickle.load(f)
+    
+    print('Opened bad times fine')
     
     for_removal = [False]*len(time)
     
     if sector == 1:
         mom_dumps = s1_bad_times
         for i in range(len(time)):
-            if time[i] > 1348 and time[i] < 1349.29:
+            if time[i] > 1347.49 and time[i] < 1349.29:
                 for_removal[i] = True
     elif sector == 2:
         mom_dumps = s2_bad_times
@@ -361,6 +397,12 @@ def clean_tess_lc(time, flux, flux_err, target_ID, sector, save_path):
         mom_dumps = s22_bad_times
     elif sector == 23:
         mom_dumps = s23_bad_times
+    elif sector == 24:
+        mom_dumps = s24_bad_times
+    elif sector == 25:
+        mom_dumps = s25_bad_times
+    elif sector == 26:
+        mom_dumps = s26_bad_times
     
     # Removing momentum dumps:
     for i in mom_dumps:
@@ -373,12 +415,155 @@ def clean_tess_lc(time, flux, flux_err, target_ID, sector, save_path):
     clean_time = time[~for_removal]
     clean_flux = flux[~for_removal]
     clean_flux_err = flux_err[~for_removal]
-    
+    if do_bkg != False:
+        clean_bkg = bkg[~for_removal]
+    print('Finished Cleaning')
 #    plt.figure()
 #    plt.scatter(clean_time, clean_flux, s=1, c='k')
 #    plt.title('{} after removing poor TESS pointing epochs'.format(target_ID))
     
-    return clean_time, clean_flux, clean_flux_err
+    if do_bkg != False:
+        return clean_time, clean_flux, clean_flux_err, clean_bkg
+    else:
+        return clean_time, clean_flux, clean_flux_err
+    
+    
+def clean_qlp_lc_apocrita(time, flux, flux_err, target_ID, sector, save_path, do_bkg=False, bkg=np.nan):
+    # Loads bad scattering epochs based on Quaternions 
+#    unique_bad_times = view_quaternions(sector, camera = 1, quaternion = 1)
+    print('Made it into clean_tess_lc')
+    mom_dumps = np.loadtxt('./bad_times_txt/s{}_bad_times.txt'.format(sector))
+    
+    print('Opened bad times fine')
+    
+    for_removal = [False]*len(time)
+    
+    if sector == 1:
+        for i in range(len(time)):
+            if time[i] > 1347.49 and time[i] < 1349.29:
+                for_removal[i] = True
+    elif sector == 3:
+        for i in range(len(time)):
+            if time[i] < 1385.8966:
+                for_removal[i] = True
+            elif time[i] > 1406.2925:
+                for_removal[i] = True
+            elif time[i] > 1395.4800 and time[i] < 1396.6050:
+                for_removal[i] = True
+    elif sector == 4:
+        for i in range(len(time)):
+            if time[i] > 1418.53691 and time[i] < 1421.21168:
+                for_removal[i] = True
+    elif sector == 5:
+        for i in range(len(time)):
+            if time[i] > 1464.05:
+                for_removal[i] = True
+    elif sector == 6:
+        for i in range(len(time)):
+            if time[i] < 1468.26998:
+                for_removal[i] = True
+    elif sector == 8:
+        for i in range(len(time)):
+            if time[i] < 1517.3415:
+                for_removal[i] = True
+            elif time[i] > 1530 and time[i] < 1530.44705:
+                for_removal[i] = True
+            elif time[i] > 1531.74288 and time[i] < 1535.00264:
+                for_removal[i] = True
+    elif sector == 9:
+        for i in range(len(time)):
+            if time[i] < 1543.75080:
+                for_removal[i] = True
+            elif time[i] > 1556.7 and time[i] < 1557.0008:
+                for_removal[i] = True
+    elif sector == 10:
+        for i in range(len(time)):
+            if time[i] < 1570.8762:
+                for_removal[i] = True
+            elif time[i] > 1582.75 and time[i] < 1584.72342:
+                for_removal[i] = True
+    elif sector == 11:
+        for i in range(len(time)):
+            if time[i] < 1599.94148:
+                for_removal[i] = True
+            elif time[i] > 1610.77620 and time[i] < 1614.19842:
+                for_removal[i] = True
+    elif sector == 15:
+        for i in range(len(time)):
+            if time[i] > 1737.3:
+                for_removal[i] = True
+    elif sector == 17:
+        for i in range(len(time)):
+            if time[i] > 1788:
+                for_removal[i] = True
+            elif time[i] > 1775 and time[i] < 1777.5:
+                for_removal[i] = True
+    elif sector == 18:
+        for i in range(len(time)):
+            if time[i] < 1791.36989:
+                for_removal[i] = True
+            if time[i] > 1815.03026:
+                for_removal[i] = True
+    
+    # Removing momentum dumps:
+    for i in mom_dumps:
+        for j in range(len(time)):
+            if abs(time[j] - i) < 0.015:
+                for_removal[j] = True
+    
+    for_removal = np.array(for_removal)
+    
+    clean_time = time[~for_removal]
+    clean_flux = flux[~for_removal]
+    clean_flux_err = flux_err[~for_removal]
+    if do_bkg != False:
+        clean_bkg = bkg[~for_removal]
+    print('Finished Cleaning')
+#    plt.figure()
+#    plt.scatter(clean_time, clean_flux, s=1, c='k')
+#    plt.title('{} after removing poor TESS pointing epochs'.format(target_ID))
+    
+    if do_bkg != False:
+        return clean_time, clean_flux, clean_flux_err, clean_bkg
+    else:
+        return clean_time, clean_flux, clean_flux_err
+    
+def find_all_bad_times(start_sector=1,end_sector=88):
+    """
+    Create list of bad times for a list of sectors
+    """
+    complete_bad_times = np.array([])
+    for sector in np.arange(start_sector,end_sector+1):
+        bad_times_sec = np.loadtxt('./bad_times_txt/s{}_bad_times.txt'.format(sector))
+        complete_bad_times = np.concatenate((complete_bad_times,bad_times_sec))
+    np.savetxt('./bad_times_txt/complete_bad_times_S{}-S{}.txt'.format(start_sector,end_sector),complete_bad_times,fmt='%.2f')
+
+def clean_tess_via_quaternions(time,flux, flux_err, target_ID, sector, save_path, do_bkg=False, bkg=np.nan):
+    bad_times = np.loadtxt('./bad_times_txt/complete_bad_times_S1-S88.txt')
+    
+    for_removal = [False]*len(time)
+    
+    # Removing momentum dumps:
+    for i in bad_times:
+        for j in range(len(time)):
+            if abs(time[j] - i) < 0.015:
+                for_removal[j] = True
+    
+    for_removal = np.array(for_removal)
+    clean_time = time[~for_removal]
+    clean_flux = flux[~for_removal]
+    clean_flux_err = flux_err[~for_removal]
+    if do_bkg != False:
+        clean_bkg = bkg[~for_removal]
+    print('Finished Cleaning')
+    
+    if do_bkg != False:
+        return clean_time, clean_flux, clean_flux_err, clean_bkg
+    else:
+        return clean_time, clean_flux, clean_flux_err
+    
+    
+    
 
 #target_ID = 'HIP 1993'
 #sector = 1
