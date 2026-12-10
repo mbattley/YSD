@@ -34,7 +34,7 @@ Running any of these codes without changing any inputs should give an example de
 
 # Inputs/outputs:
 
-Inputs to the main function:
+**Inputs to the main function:**
 
 \- save\_path: String. Your local load/save folder. If not supplied will just work from your current directory
 
@@ -70,7 +70,7 @@ Inputs to the main function:
 
 \- max_per: True/False. Can be replaced with a number to increase the maximum planet period searched for in the BLS, which otherwise defaults to half the length of the longest sector.
 
-Outputs:
+**Outputs:**
 
 \- XXX\_lc\_data.csv: original, detrended and detrending light-curves saved to file
 
