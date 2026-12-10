@@ -109,3 +109,5 @@ Assorted plots are also made during the running of this code, but are hopefully 
 # Citing YSD
 
 If this code is useful to your work, please cite [Battley, Pollacco & Armstrong (2020)](https://scixplorer.org/abs/2020MNRAS.496.1197B/abstract)
+
+Many thanks to Dr Cynthia Ho and Dr Ed Gillen for their contributions to the momentum dump cleaning and flare removal aspects.
