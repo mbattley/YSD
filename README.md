@@ -78,31 +78,7 @@ Outputs:
 
 \- XXX - Full eyeballing fig multi-sector run.png: Main eyeballing plot (also displayed as interactive plot if in interactive mode)
 
-\- Period_info_table_general_targets.csv: Main BLS results for each star, including:
-  
-  \- TIC	
-  
-  \- Sectors	
-  
-  \- Max log likelihood	
-  
-  \- Max Period	
-  
-  \- Epoch of Max	
-  
-  \- Depth of max	
-  
-  \- Duration of Max	
-  
-  \- 2nd highest period	
-  
-  \- epoch2	
-  
-  \- 3rd Highest Period	
-  
-  \- epoch3	
-  
-  \- Rotation Period
+\- Period_info_table_general_targets.csv: Main BLS results for each star, including: TIC,	Sectors,	Max log likelihood,	Max log likelihood Period (P),	Epoch of Max (t0),	Depth of max (depth),	Duration of Max (t_dur),	2nd highest period,	epoch2,	3rd Highest Period,	epoch3,	Rotation Period
 
 Assorted plots are also made during the running of this code, but are hopefully self-explanatory
 
