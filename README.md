@@ -70,4 +70,4 @@ Note that 'bad\_times' files are built from the engineering quaternion data only
 
 # Citing YSD
 
-Feel free to use these tools for your own work, but please cite Battley, Pollacco & Armstrong (2020).
+If this code is useful to your work, please cite Battley, Pollacco & Armstrong (2020).
