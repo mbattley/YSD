@@ -1,8 +1,8 @@
 # Young Stars Detrending - YSD
 
-This repository contains tools to download and detrend young star light-curves for exoplanetary searches, including LOWESS-detrending, peak-cutting and interpolation of stellar trends over potential transits.
+This repository contains tools to download and detrend young star light-curves for exoplanetary searches, including LOWESS-detrending, peak-cutting and interpolation of stellar trends over potential transits. The newest version also includes improved cleaning of spacecraft systematics.
 
-This is a streamlined version of a larger pipeline still under development, so improvements can be expected later.
+If you encounter any issues, please just raise an issue here or email me at m.battley@qmul.ac.uk
 
 # Using the code
 
